@@ -7,9 +7,15 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class Ciclo {
+public class Ciclo{
     String cod;
     String nombre;
-    int horas;
-    String cod_grado;
+    String horas;
+    FamiliaProfesional familia;
+    Grado grado;
+
+    @Override
+    public String toString() {
+        return "El ciclo " + this.getNombre() + " incluido en la familia de " + familia.getNombre() + " es un ciclo formativo de " + grado.getNombre();
+    }
 }
