@@ -49,7 +49,7 @@ public class GestorFormacion2 {
                 if(linea.startsWith("'"+cod_familia) && linea.endsWith(cod_grado+"'")) {
                     String[] ciclo_datos = linea.trim().split(", ");
                     for (int i = 0; i < ciclo_datos.length; i++) {
-                        ciclo_datos[i] = quitarComilllas(ciclo_datos[i]);
+                        ciclo_datos[i] = quitarComillas(ciclo_datos[i]);
                     }
                     ciclo = new Ciclo(ciclo_datos[0], ciclo_datos[1], ciclo_datos[2], fp, grado);
                     System.out.println(ciclo);
@@ -60,7 +60,7 @@ public class GestorFormacion2 {
         }
     }
 
-    public static String quitarComilllas(String linea){
+    public static String quitarComillas(String linea){
         if (linea.startsWith("'")) {
             linea = linea.substring(1, linea.length()-1);
         }
