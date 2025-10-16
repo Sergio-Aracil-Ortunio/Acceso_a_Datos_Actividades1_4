@@ -13,6 +13,6 @@ public class FamiliaProfesional {
 
     @Override
     public String toString() {
-        return "Familia Profesional: " + this.getNombre() + " (" + this.getCod() + ")";
+        return "Familia Profesional: " + this.getNombre() + " (" + this.getCod() + ")\n";
     }
 }

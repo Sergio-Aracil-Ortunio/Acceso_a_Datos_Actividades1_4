@@ -14,6 +14,6 @@ public class Grado {
 
     @Override
     public String toString() {
-        return "Grado seleccionado: " + this.nombre;
+        return "Grado seleccionado: " + this.nombre + "\n";
     }
 }

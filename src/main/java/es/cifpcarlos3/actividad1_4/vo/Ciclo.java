@@ -16,6 +16,6 @@ public class Ciclo{
 
     @Override
     public String toString() {
-        return "El ciclo " + this.getNombre() + " incluido en la familia de " + familia.getNombre() + " es un ciclo formativo de " + grado.getNombre() + ".";
+        return "El ciclo " + this.getNombre() + " incluido en la familia de " + familia.getNombre() + " es un ciclo formativo de " + grado.getNombre() + ".\n";
     }
 }
