@@ -34,7 +34,6 @@ public class GestorFormacion2 {
                 if(linea.startsWith(cod_familia)) {
                     String[] familia_datos = linea.trim().split("=");
                     fp = new FamiliaProfesional(familia_datos[0], familia_datos[1]);
-                    System.out.println(fp);
                 }
             }
             while((linea = br2.readLine()) != null) {
@@ -42,7 +41,6 @@ public class GestorFormacion2 {
                 if(linea.startsWith(cod_grado)) {
                     String[] grado_datos = linea.trim().split("#");
                     grado = new Grado(grado_datos[0], grado_datos[1], grado_datos[2]);
-                    System.out.println(grado);
                 }
             }
 
