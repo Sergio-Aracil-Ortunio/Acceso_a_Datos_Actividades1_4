@@ -25,7 +25,7 @@ public class GestorFormacion2 {
 
         FamiliaProfesional fp = null;
         Grado grado = null;
-        Ciclo ciclo = null;
+        Ciclo ciclo;
         List<Ciclo> lista_ciclos = new ArrayList<>();
         String linea;
         try(BufferedReader br = new BufferedReader(new FileReader(familias));
@@ -64,12 +64,14 @@ public class GestorFormacion2 {
             System.err.println("Fichero no encontrado");
         }
 
-        if(archivo.exists()){
+        if(!archivo.exists()){
             archivo.delete();
         }else{
             try(BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(archivo, true))) {
                 archivo.createNewFile();
+                assert fp != null;
                 byte[] fp_text = fp.toString().getBytes(StandardCharsets.UTF_8);
+                assert grado != null;
                 byte[] grado_text = grado.toString().getBytes(StandardCharsets.UTF_8);
                 bos.write(fp_text);
                 bos.write(grado_text);
