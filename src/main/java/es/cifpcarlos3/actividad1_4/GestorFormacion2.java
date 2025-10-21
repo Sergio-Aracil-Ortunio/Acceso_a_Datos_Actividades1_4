@@ -25,7 +25,7 @@ public class GestorFormacion2 {
 
         FamiliaProfesional fp = null;
         Grado grado = null;
-        Ciclo ciclo;
+        Ciclo ciclo = null;
         List<Ciclo> lista_ciclos = new ArrayList<>();
         String linea;
         try(BufferedReader br = new BufferedReader(new FileReader(familias));
@@ -36,16 +36,16 @@ public class GestorFormacion2 {
                 if(linea.startsWith(cod_familia)) {
                     String[] familia_datos = linea.trim().split("=");
                     fp = new FamiliaProfesional(familia_datos[0], familia_datos[1]);
+                    System.out.println(fp);
                 }
-                System.out.println(fp);
             }
             while((linea = br2.readLine()) != null) {
                 linea = linea.trim();
                 if(linea.startsWith(cod_grado)) {
                     String[] grado_datos = linea.trim().split("#");
                     grado = new Grado(grado_datos[0], grado_datos[1], grado_datos[2]);
+                    System.out.println(grado);
                 }
-                System.out.println(grado);
             }
 
             while((linea = br3.readLine()) != null) {
@@ -64,24 +64,29 @@ public class GestorFormacion2 {
             System.err.println("Fichero no encontrado");
         }
 
-        if(!archivo.exists()){
+        if(archivo.exists()){
             archivo.delete();
+            crearArchivo(archivo, fp, grado, ciclo, lista_ciclos);
         }else{
-            try(BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(archivo, true))) {
-                archivo.createNewFile();
-                assert fp != null;
-                byte[] fp_text = fp.toString().getBytes(StandardCharsets.UTF_8);
-                assert grado != null;
-                byte[] grado_text = grado.toString().getBytes(StandardCharsets.UTF_8);
-                bos.write(fp_text);
-                bos.write(grado_text);
-                for(Ciclo ciclo1 : lista_ciclos){
-                    byte[] ciclo_text = ciclo1.toString().getBytes(StandardCharsets.UTF_8);
-                    bos.write(ciclo_text);
-                }
-            }catch (IOException e){
-                System.err.println("Fichero no encontrado");
+            crearArchivo(archivo, fp, grado, ciclo, lista_ciclos);
+        }
+    }
+
+    public static void crearArchivo(File archivo, FamiliaProfesional fp, Grado grado, Ciclo ciclo, List<Ciclo> lista_ciclos) {
+        try(BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(archivo, true))) {
+            archivo.createNewFile();
+            assert fp != null;
+            byte[] fp_text = fp.toString().getBytes(StandardCharsets.UTF_8);
+            assert grado != null;
+            byte[] grado_text = grado.toString().getBytes(StandardCharsets.UTF_8);
+            bos.write(fp_text);
+            bos.write(grado_text);
+            for(Ciclo ciclo1 : lista_ciclos){
+                byte[] ciclo_text = ciclo1.toString().getBytes(StandardCharsets.UTF_8);
+                bos.write(ciclo_text);
             }
+        }catch (IOException e){
+            System.err.println("Fichero no encontrado");
         }
     }
 
