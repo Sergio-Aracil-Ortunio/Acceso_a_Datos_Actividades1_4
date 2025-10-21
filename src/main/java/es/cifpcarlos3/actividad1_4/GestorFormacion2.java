@@ -66,14 +66,10 @@ public class GestorFormacion2 {
 
         if(archivo.exists()){
             archivo.delete();
-            assert fp != null;
-            assert grado != null;
-            crearArchivo(archivo, fp, grado, lista_ciclos);
-        }else{
-            assert fp != null;
-            assert grado != null;
-            crearArchivo(archivo, fp, grado, lista_ciclos);
         }
+        assert fp != null;
+        assert grado != null;
+        crearArchivo(archivo, fp, grado, lista_ciclos);
     }
 
     public static void crearArchivo(File archivo, FamiliaProfesional fp, Grado grado, List<Ciclo> lista_ciclos) {
