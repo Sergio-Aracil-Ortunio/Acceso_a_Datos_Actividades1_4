@@ -25,7 +25,7 @@ public class GestorFormacion2 {
 
         FamiliaProfesional fp = null;
         Grado grado = null;
-        Ciclo ciclo = null;
+        Ciclo ciclo;
         List<Ciclo> lista_ciclos = new ArrayList<>();
         String linea;
         try(BufferedReader br = new BufferedReader(new FileReader(familias));
@@ -66,18 +66,20 @@ public class GestorFormacion2 {
 
         if(archivo.exists()){
             archivo.delete();
-            crearArchivo(archivo, fp, grado, ciclo, lista_ciclos);
+            assert fp != null;
+            assert grado != null;
+            crearArchivo(archivo, fp, grado, lista_ciclos);
         }else{
-            crearArchivo(archivo, fp, grado, ciclo, lista_ciclos);
+            assert fp != null;
+            assert grado != null;
+            crearArchivo(archivo, fp, grado, lista_ciclos);
         }
     }
 
-    public static void crearArchivo(File archivo, FamiliaProfesional fp, Grado grado, Ciclo ciclo, List<Ciclo> lista_ciclos) {
+    public static void crearArchivo(File archivo, FamiliaProfesional fp, Grado grado, List<Ciclo> lista_ciclos) {
         try(BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(archivo, true))) {
             archivo.createNewFile();
-            assert fp != null;
             byte[] fp_text = fp.toString().getBytes(StandardCharsets.UTF_8);
-            assert grado != null;
             byte[] grado_text = grado.toString().getBytes(StandardCharsets.UTF_8);
             bos.write(fp_text);
             bos.write(grado_text);
