@@ -5,7 +5,6 @@ import es.cifpcarlos3.actividad1_4.vo.FamiliaProfesional;
 import es.cifpcarlos3.actividad1_4.vo.Grado;
 
 import java.io.*;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -74,10 +73,9 @@ public class GestorFormacion2 {
 
     public static void crearArchivo(File archivo, FamiliaProfesional fp, Grado grado, List<Ciclo> lista_ciclos) {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(archivo))) {
-            // Escribimos los objetos directamente al archivo
             oos.writeObject(fp);
             oos.writeObject(grado);
-            oos.writeObject(lista_ciclos); // Podemos escribir toda la lista de una vez
+            oos.writeObject(lista_ciclos);
             System.out.println("Archivo serializado correctamente en: " + archivo.getAbsolutePath());
         } catch (IOException e) {
             System.err.println("Error al crear el archivo: " + e.getMessage());
