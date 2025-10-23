@@ -73,18 +73,14 @@ public class GestorFormacion2 {
     }
 
     public static void crearArchivo(File archivo, FamiliaProfesional fp, Grado grado, List<Ciclo> lista_ciclos) {
-        try(BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(archivo, true))) {
-            archivo.createNewFile();
-            byte[] fp_text = fp.toString().getBytes(StandardCharsets.UTF_8);
-            byte[] grado_text = grado.toString().getBytes(StandardCharsets.UTF_8);
-            bos.write(fp_text);
-            bos.write(grado_text);
-            for(Ciclo ciclo1 : lista_ciclos){
-                byte[] ciclo_text = ciclo1.toString().getBytes(StandardCharsets.UTF_8);
-                bos.write(ciclo_text);
-            }
-        }catch (IOException e){
-            System.err.println("Fichero no encontrado");
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(archivo))) {
+            // Escribimos los objetos directamente al archivo
+            oos.writeObject(fp);
+            oos.writeObject(grado);
+            oos.writeObject(lista_ciclos); // Podemos escribir toda la lista de una vez
+            System.out.println("Archivo serializado correctamente en: " + archivo.getAbsolutePath());
+        } catch (IOException e) {
+            System.err.println("Error al crear el archivo: " + e.getMessage());
         }
     }
 
